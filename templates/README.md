@@ -1,8 +1,10 @@
 # Template packs
 
-JH SlideCraft ships with 50 real `.pptx`-parsed templates plus a neutral
-default. The app can also sync extra templates from any public JSON file on
-GitHub, on demand:
+JH SlideCraft ships with a curated set of 13 fresh professional templates
+(Academic Pro, Boardroom Navy, Blueprint Grid, …) plus the neutral Editorial
+default, followed by 50 real `.pptx`-parsed templates. Auto theme selection
+draws from the curated set. The app can also sync extra templates from any
+public JSON file on GitHub, on demand:
 
 > Input page → Theme → **Sync more from GitHub**
 

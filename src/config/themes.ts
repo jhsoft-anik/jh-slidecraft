@@ -144,6 +144,135 @@ function palette(
   return { background, surface, text, muted, accent, accentSoft, font };
 }
 
+/**
+ * Curated professional templates (v1.5.0).
+ *
+ * Fresh palettes designed for projector readability: bold dark text on
+ * light surfaces, one dominant accent per deck, and a tinted soft surface
+ * for cards and pills. The art direction is distilled from the bundled
+ * design skills (see `src/lib/skills/`) — content-informed colour, 60–70%
+ * dominance, one sharp accent, never faded body text.
+ */
+export const CURATED_TEMPLATES: TemplateDefinition[] = [
+  {
+    id: 'academic-pro',
+    name: 'Academic Pro',
+    category: 'academic',
+    layoutPreset: 'twoColumn',
+    palette: palette('FFFFFF', 'F8FAFC', '020617', '475569', '1D4ED8', 'DBEAFE', 'Plus Jakarta Sans Variable'),
+    tone: 'Institutional and projector-crisp: pure white cards on a white canvas, royal blue (#1D4ED8) as the dominant accent, emerald (#059669) reserved for second-part topics. Bold slate-950 headings, medium-weight body, tabular numbers. Clean academic header rhythm, generous whitespace, no faded text.',
+    source: 'curated',
+  },
+  {
+    id: 'emerald-scholar',
+    name: 'Emerald Scholar',
+    category: 'academic',
+    layoutPreset: 'comparison',
+    palette: palette('FFFFFF', 'F0FDF9', '022C22', '475569', '059669', 'D1FAE5', 'Plus Jakarta Sans Variable'),
+    tone: 'Calm scholarly emerald: deep green ink on white, soft mint card surfaces, side-by-side comparisons preferred. Definitions first, implications second; keep every line readable from the back of a classroom.',
+    source: 'curated',
+  },
+  {
+    id: 'lecture-slate',
+    name: 'Lecture Slate',
+    category: 'academic',
+    layoutPreset: 'table',
+    palette: palette('F8FAFC', 'FFFFFF', '0F172A', '64748B', '0F766E', 'CCFBF1'),
+    tone: 'Neutral lecture slate with a teal accent: structured, note-friendly slides that favour compact tables and clear hierarchies. Quiet, teachable, and easy to read printed as a handout.',
+    source: 'curated',
+  },
+  {
+    id: 'boardroom-navy',
+    name: 'Boardroom Navy',
+    category: 'business',
+    layoutPreset: 'twoColumn',
+    palette: palette('F8FAFC', 'FFFFFF', '0F172A', '64748B', '1E3A5F', 'E2E8F0'),
+    tone: 'Boardroom navy: deep trustworthy blue for covers and headings, white content canvas, slate supporting text. Decision-led business decks — recommendation first, evidence second, owners and deadlines explicit.',
+    source: 'curated',
+  },
+  {
+    id: 'warm-boardroom',
+    name: 'Warm Boardroom',
+    category: 'business',
+    layoutPreset: 'comparison',
+    palette: palette('FFFBF5', 'FFFFFF', '292524', '78716C', 'B45309', 'FDE68A'),
+    tone: 'Warm professional terracotta-amber on soft ivory: human and consultative, with balanced side-by-side comparisons and trade-offs made explicit. Still high-contrast — warm never means faded.',
+    source: 'curated',
+  },
+  {
+    id: 'blueprint-grid',
+    name: 'Blueprint Grid',
+    category: 'engineering',
+    layoutPreset: 'twoColumn',
+    palette: palette('FFFFFF', 'EFF6FF', '0F172A', '475569', '028090', 'D9F3F0', 'Plus Jakarta Sans Variable'),
+    tone: 'Engineering blueprint: petrol-teal accent on white with pale blue diagram surfaces. Precise and procedural — constraint, mechanism, result — with room for labelled diagrams and mono-spaced figures.',
+    source: 'curated',
+  },
+  {
+    id: 'signal-lab',
+    name: 'Signal Lab',
+    category: 'engineering',
+    layoutPreset: 'chart',
+    palette: palette('FFFFFF', 'F5F3FF', '1E1B4B', '64748B', '6D28D9', 'EDE9FE'),
+    tone: 'Signal-lab violet on white: technical and data-forward, favouring real charts with honest axes. Deep violet ink keeps long technical slides legible under bright lab light.',
+    source: 'curated',
+  },
+  {
+    id: 'clinical-emerald',
+    name: 'Clinical Emerald',
+    category: 'medical',
+    layoutPreset: 'table',
+    palette: palette('FFFFFF', 'F0FDF9', '022C22', '475569', '059669', 'D1FAE5', 'Plus Jakarta Sans Variable'),
+    tone: 'Clinical emerald: calm, clean and evidence-led. White canvas, mint surfaces, structured schedules and differential tables. Never sensational; every figure carries its unit.',
+    source: 'curated',
+  },
+  {
+    id: 'calm-care',
+    name: 'Calm Care',
+    category: 'medical',
+    layoutPreset: 'kpi',
+    palette: palette('F8FAFC', 'FFFFFF', '0F172A', '64748B', '0891B2', 'CFFAFE'),
+    tone: 'Calm care cyan: reassuring and precise, with headline numbers set large and clearly labelled. Patient-education friendly — plain language, big targets, no clutter.',
+    source: 'curated',
+  },
+  {
+    id: 'ignite-pitch',
+    name: 'Ignite Pitch',
+    category: 'pitch',
+    layoutPreset: 'kpi',
+    palette: palette('FFFFFF', 'FFF7ED', '1F2937', '6B7280', 'DC2626', 'FEE2E2', 'Plus Jakarta Sans Variable'),
+    tone: 'Ignite pitch red: energetic startup decks with one huge number per slide and short active sentences. Problem, wedge, traction, ask — in that order, with nothing decorative competing.',
+    source: 'curated',
+  },
+  {
+    id: 'indigo-launch',
+    name: 'Indigo Launch',
+    category: 'pitch',
+    layoutPreset: 'timeline',
+    palette: palette('FFFFFF', 'F1F5F9', '020617', '475569', '4F46E5', 'E0E7FF', 'Plus Jakarta Sans Variable'),
+    tone: 'Indigo launch: modern SaaS indigo on white, timeline and roadmap friendly. Confident, minimal copy, crisp product framing — the deck sells one clear before/after story.',
+    source: 'curated',
+  },
+  {
+    id: 'quiet-editorial',
+    name: 'Quiet Editorial',
+    category: 'minimal',
+    layoutPreset: 'blank',
+    palette: palette('FFFFFF', 'F8FAFC', '111827', '6B7280', '111827', 'E5E7EB', 'Instrument Serif'),
+    tone: 'Quiet editorial serif on white: monochrome, literary, and spacious. For essays, talks and reflective decks where typography itself is the visual element. Few words, each one earned.',
+    source: 'curated',
+  },
+  {
+    id: 'swiss-grid',
+    name: 'Swiss Grid',
+    category: 'minimal',
+    layoutPreset: 'comparison',
+    palette: palette('FFFFFF', 'F8FAFC', '0F172A', '64748B', '334155', 'E2E8F0'),
+    tone: 'Swiss grid monochrome: strict alignment, generous margins, slate accent used sparingly. Information-dense but calm — perfect for specifications, dashboards and structured reports.',
+    source: 'curated',
+  },
+];
+
 /** Real .pptx templates parsed from official catalogs + a neutral default. */
 const editorialDefault: TemplateDefinition = {
   id: 'editorial',
@@ -154,6 +283,7 @@ const editorialDefault: TemplateDefinition = {
 };
 
 export const BUILTIN_TEMPLATES: TemplateDefinition[] = [
+  ...CURATED_TEMPLATES,
   editorialDefault,
   ...REAL_TEMPLATES,
 ];

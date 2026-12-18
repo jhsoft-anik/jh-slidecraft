@@ -48,8 +48,13 @@ export function pickAutoTemplate(structure: string | undefined, seed: number): T
   const all = listTemplates();
   if (all.length === 0) return 'editorial';
 
+  // Auto mode draws from the curated professional set first; the extracted
+  // .pptx templates stay available for manual selection in the gallery.
+  const curated = all.filter((item) => item.source === 'curated');
+  const poolAll = curated.length ? curated : all;
+
   const bias = (structure && STRUCTURE_CATEGORY_BIAS[structure]) || [];
-  const present = new Set(all.map((item) => item.category));
+  const present = new Set(poolAll.map((item) => item.category));
   const preferred = bias.filter((category) => present.has(category));
   const categories = [
     ...preferred,
@@ -57,14 +62,14 @@ export function pickAutoTemplate(structure: string | undefined, seed: number): T
       (category) => present.has(category) && !preferred.includes(category),
     ),
   ];
-  if (categories.length === 0) return all[seed % all.length]!.id;
+  if (categories.length === 0) return poolAll[seed % poolAll.length]!.id;
 
   // Weighted bag: preferred categories occupy two slots each.
   const bag = categories.flatMap((category) =>
     preferred.includes(category) ? [category, category] : [category],
   );
   const category = bag[seed % bag.length]!;
-  const pool = all.filter((item) => item.category === category);
+  const pool = poolAll.filter((item) => item.category === category);
   const offset = Math.floor(seed / bag.length) % pool.length;
   return pool[offset]!.id;
 }

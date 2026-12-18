@@ -4,6 +4,8 @@ import '@fontsource-variable/manrope';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/noto-sans-bengali';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/ibm-plex-mono';
 import './index.css';
 import App from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';

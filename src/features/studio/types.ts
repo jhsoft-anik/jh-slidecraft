@@ -83,8 +83,10 @@ export type ChartKind = 'bar' | 'line' | 'pie';
 /** Font families offered by the typography picker. */
 export const FONT_OPTIONS: Array<{ value: string; label: string }> = [
   { value: '"Noto Sans Bengali Variable", "Nirmala UI", sans-serif', label: 'Noto Sans Bengali' },
+  { value: '"Plus Jakarta Sans Variable", "Plus Jakarta Sans", sans-serif', label: 'Plus Jakarta Sans' },
   { value: 'Manrope, sans-serif', label: 'Manrope' },
   { value: '"Instrument Serif", serif', label: 'Instrument Serif' },
+  { value: '"IBM Plex Mono", monospace', label: 'IBM Plex Mono' },
   { value: '"JetBrains Mono", monospace', label: 'JetBrains Mono' },
   { value: '"Nirmala UI", sans-serif', label: 'Nirmala UI' },
 ];

@@ -187,7 +187,7 @@ for (const def of packDefs) {
 // --- design skills: bundled markdown must load and reach the prompts ---
 import { DESIGN_SKILLS, skillsFor } from '@/lib/skills';
 
-if (DESIGN_SKILLS.length !== 3) {
+if (DESIGN_SKILLS.length !== 4) {
   console.log('BAD skill count', DESIGN_SKILLS.length);
   fail++;
 }

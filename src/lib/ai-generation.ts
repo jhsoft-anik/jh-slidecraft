@@ -232,6 +232,7 @@ Classify each slide FIRST, then choose the single layout that matches its real c
 - "arrow_flow" — ONLY for a 3–4 step sequence where EVERY step is a short label of at most 4 words (maximum 4 steps).
   Never put a full sentence, an explanation, or a bilingual (বাংলা + English) paragraph inside a pyramid tier or a chevron arrow step. If the material needs more than 4 words per item, it is not a diagram — use "content".
 - "content" — every detailed explanation. Max ${MAX_CONTENT_BULLETS} bullets, max ${MAX_CONTENT_WORDS} words per bullet, and keep at least 30% of the slide as empty whitespace. 11+ bullets are automatically laid out in two columns.
+PROJECTOR READABILITY (mandatory): body text must stay bold/dark and crisp on light surfaces — never write copy that depends on faded grey text. One message per slide, at least 30% whitespace, and numbers keep their unit on the same line. Colour-code sections with a single accent hue per part; do not rainbow-code bullets. Every content slide needs a visual element (chart, table, diagram labels, icon-worthy subject, or image) — never title-plus-bullets alone.
 - "title" (slide 1), "section" (a divider), "conclusion" (the closing slide), "code" (real code only).
 When in doubt, choose "content": a clean readable slide always beats a decorative shape that overflows.
 Never repeat the same advanced layout (arrow_flow, pyramid, table, chart, code) twice in a row.
