@@ -1,0 +1,87 @@
+PROPRIETARY LICENSE — ALL RIGHTS RESERVED
+=========================================
+
+Copyright (c) 2026 JH Soft Corporation. All rights reserved.
+
+SPDX-License-Identifier: LicenseRef-JH-Proprietary
+
+This license governs the JH SlideCraft software, its source code, assets,
+documentation, design system, template library and any related files in this
+repository (together, the "Software"). The Software is proprietary and is not
+open source.
+
+1. OWNERSHIP
+   JH Soft Corporation ("the Company") is and remains the sole owner of all
+   right, title and interest in and to the Software, including all copyrights,
+   trade secrets, trademarks and other intellectual property rights. No rights
+   are granted except as expressly stated in this license.
+
+2. LIMITED END-USER LICENSE
+   Subject to compliance with this license, you may install and use a compiled,
+   unmodified build of the Software for your own personal or internal business
+   purposes. This is a limited, revocable, non-exclusive, non-transferable
+   license. It does not include any right to the source code.
+
+3. PROHIBITED ACTS
+   You must not, and must not permit any third party to:
+   a) copy, reproduce, mirror, publish, post, upload, distribute, transmit or
+      otherwise make the Software, in whole or in part, available to anyone;
+   b) modify, adapt, translate, alter, merge or create derivative works of the
+      Software, including its source code, themes, templates or assets;
+   c) sell, resell, rent, lease, lend, sublicense, assign or otherwise transfer
+      the Software or any rights in it;
+   d) reverse engineer, decompile, disassemble or attempt to derive the source
+      code of the Software, except to the extent such restriction is prohibited
+      by applicable law;
+   e) remove, obscure or alter any copyright, trademark, license or other
+      proprietary notice contained in or on the Software;
+   f) use the Software, its name, logo or trademarks to endorse or promote
+      products or services without prior written permission;
+   g) use the Software to build a competing product, service or template
+      marketplace.
+
+4. NO CONTRIBUTION LICENSE
+   By submitting code, content, translations, templates or other material to
+   this repository, you assign to the Company all rights, title and interest in
+   that contribution, unless a separate written agreement states otherwise.
+
+5. THIRD-PARTY COMPONENTS
+   The Software includes third-party open-source components (for example React,
+   Capacitor, pptxgenjs, lucide-react, chart.js and bundled fonts). Those
+   components remain under their own licenses and are not relicensed by this
+   notice. This license does not grant you any rights to third-party components
+   beyond those licenses.
+
+6. TERMINATION
+   This license terminates automatically, without notice, if you breach any of
+   its terms. On termination you must stop all use of the Software and destroy
+   every copy in your possession or control.
+
+7. DISCLAIMER OF WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND
+   NON-INFRINGEMENT. THE COMPANY DOES NOT WARRANT THAT THE SOFTWARE WILL BE
+   ERROR-FREE OR UNINTERRUPTED.
+
+8. LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COMPANY SHALL NOT BE LIABLE FOR
+   ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR
+   ANY LOSS OF PROFITS, DATA, BUSINESS OR GOODWILL, ARISING OUT OF OR RELATED TO
+   THE SOFTWARE OR THIS LICENSE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+   DAMAGES. THE COMPANY'S TOTAL AGGREGATE LIABILITY SHALL NOT EXCEED THE AMOUNT
+   YOU PAID FOR THE SOFTWARE IN THE TWELVE MONTHS PRECEDING THE CLAIM.
+
+9. GOVERNING LAW
+   This license is governed by the laws of the People's Republic of Bangladesh,
+   without regard to its conflict-of-law rules. Exclusive jurisdiction lies with
+   the courts of Dhaka, Bangladesh.
+
+10. CONTACT
+    Licensing, permissions and commercial inquiries: JH Soft Corporation,
+    through the contact details published with the official app listing.
+
+11. ACCEPTANCE
+    Installing, copying, accessing or using any part of the Software means you
+    accept every term of this license. If you do not accept these terms, do not
+    use the Software and delete all copies.

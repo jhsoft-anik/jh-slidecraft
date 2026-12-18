@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="accent" x1="280" y1="300" x2="780" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6EE7B7"/>
+      <stop offset="0.5" stop-color="#A5B4FC"/>
+      <stop offset="1" stop-color="#F9A8D4"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <rect x="300" y="268" width="424" height="288" rx="44" transform="rotate(-8 512 412)" fill="#FFFFFF" opacity="0.55" stroke="#FFFFFF" stroke-width="10"/>
+    <rect x="304" y="312" width="424" height="288" rx="44" transform="rotate(4 512 456)" fill="#FFFFFF" opacity="0.85" stroke="#FFFFFF" stroke-width="10"/>
+    <rect x="284" y="356" width="456" height="314" rx="46" fill="#FFFFFF" stroke="#DCE5F2" stroke-width="5"/>
+    <rect x="284" y="356" width="456" height="314" rx="46" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+    <rect x="328" y="404" width="148" height="25" rx="12" fill="#0F172A"/>
+    <rect x="328" y="454" width="220" height="17" rx="8" fill="#0F172A" opacity="0.22"/>
+    <rect x="328" y="486" width="186" height="17" rx="8" fill="#0F172A" opacity="0.16"/>
+    <rect x="328" y="518" width="202" height="17" rx="8" fill="#0F172A" opacity="0.12"/>
+    <rect x="586" y="408" width="106" height="17" rx="8" fill="url(#accent)"/>
+    <rect x="586" y="442" width="84" height="17" rx="8" fill="url(#accent)" opacity="0.78"/>
+    <rect x="586" y="476" width="62" height="17" rx="8" fill="url(#accent)" opacity="0.55"/>
+    <rect x="586" y="526" width="32" height="48" rx="7" fill="#A7F3D0"/>
+    <rect x="628" y="510" width="32" height="64" rx="7" fill="#C7D2FE"/>
+    <rect x="670" y="490" width="32" height="84" rx="7" fill="#FBCFE8"/>
+  </g>
+  <g>
+    <circle cx="770" cy="310" r="54" fill="#FFFFFF" opacity="0.92"/>
+    <path d="M770 272l10 28 28 10-28 10-10 28-10-28-28-10 28-10z" fill="url(#accent)"/>
+  </g>
+</svg>

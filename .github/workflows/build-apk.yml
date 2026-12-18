@@ -1,0 +1,122 @@
+name: Build APK
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+# The repository default is read-only; the release step below must be able to
+# upload the APK to the GitHub release it is building for.
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26.x'
+          cache: 'npm'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install Android SDK platform 36
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" || true
+          yes | "$SDK_ROOT/cmdline-tools/16.0/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" || true
+
+      - name: Sync version from tag
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          TAG_VERSION="${GITHUB_REF#refs/tags/v}"
+          node ./scripts/sync-version.mjs --set "$TAG_VERSION"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web assets
+        run: npm run build
+
+      - name: Sync Capacitor Android
+        run: node ./node_modules/@capacitor/cli/bin/capacitor sync android
+
+      - name: Make gradlew executable
+        run: chmod +x android/gradlew
+
+      - name: Decode keystore (if provided)
+        id: keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+            echo "available=true" >> $GITHUB_OUTPUT
+            echo "Signed keystore decoded."
+          else
+            echo "available=false" >> $GITHUB_OUTPUT
+            echo "No keystore secret found; will build unsigned debug APK."
+          fi
+
+      - name: Assemble signed Release APK
+        if: steps.keystore.outputs.available == 'true'
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'jhslidecraft' }}
+        run: cd android && ./gradlew assembleRelease --no-daemon
+
+      - name: Assemble unsigned Debug APK
+        if: steps.keystore.outputs.available != 'true'
+        run: cd android && ./gradlew assembleDebug --no-daemon
+
+      - name: Find generated APK
+        id: apk
+        run: |
+          APK_PATH=$(find android/app/build/outputs/apk -name '*.apk' -type f | head -1)
+          if [ -z "$APK_PATH" ]; then
+            echo "Found no APK." >&2
+            exit 1
+          fi
+          echo "path=$APK_PATH" >> $GITHUB_OUTPUT
+          echo "Found APK: $APK_PATH"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jh-slidecraft-apk
+          path: ${{ steps.apk.outputs.path }}
+          retention-days: 90
+
+      - name: Resolve tag name
+        id: tag
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            echo "name=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+          else
+            echo "name=$(git describe --tags --always)" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Attach APK to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: JH SlideCraft ${{ steps.tag.outputs.name }}
+          files: ${{ steps.apk.outputs.path }}
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
