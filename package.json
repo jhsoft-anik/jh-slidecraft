@@ -1,7 +1,7 @@
 {
   "name": "jh-slidecraft",
   "private": true,
-  "version": "1.6.0",
+  "version": "1.6.1",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "description": "Offline-first AI presentation studio for Android. Editable PowerPoint decks by JH Soft Corporation.",
@@ -41,7 +41,8 @@
     "pdfjs-dist": "4.10.38",
     "pptxgenjs": "^4.0.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.3",
@@ -50,6 +51,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "6.3.0",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",

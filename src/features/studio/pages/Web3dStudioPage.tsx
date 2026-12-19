@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowLeft,
   Download,
@@ -21,6 +21,7 @@ import {
 } from '@/lib/web3d';
 import { buildReactProjectZip, buildStandaloneHtml, webDeckFileBase } from '@/lib/web3d-export';
 import { saveExportBlob, shareSavedExport } from '@/lib/native-export';
+import { Web3dPreview } from '../Web3dPreview';
 import { cn } from '@/lib/cn';
 
 const inputClass =
@@ -71,7 +72,6 @@ export function Web3dStudioPage({
   ]);
 
   const w = t.home.web3d;
-  const previewHtml = useMemo(() => (data ? buildStandaloneHtml(data) : ''), [data]);
 
   function log(message: string) {
     setLogs((prev) => [...prev.slice(-80), message]);
@@ -346,16 +346,9 @@ export function Web3dStudioPage({
         <section className="flex min-w-0 flex-col gap-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             <p className="px-1 pb-2 text-[12px] font-bold uppercase tracking-wider text-muted">{w.preview}</p>
-            {data && previewHtml ? (
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-[#E9EEF4]">
-                <div className="aspect-[16/9] w-full">
-                  <iframe
-                    title={`${w.preview}: ${data.mainTitle}`}
-                    srcDoc={previewHtml}
-                    sandbox="allow-scripts allow-modals allow-popups"
-                    className="size-full border-0"
-                  />
-                </div>
+            {data ? (
+              <div className="overflow-hidden rounded-xl border border-slate-200">
+                <Web3dPreview data={data} />
               </div>
             ) : (
               <p className="rounded-xl border border-dashed border-slate-300 px-4 py-10 text-center text-[12.5px] text-muted">

@@ -266,7 +266,11 @@ export default function App() {
   );
 
   useEffect(() => {
-    history.replaceState(null, '', '#slide-' + (index + 1));
+    try {
+      history.replaceState(null, '', '#slide-' + (index + 1));
+    } catch {
+      // Sandboxed frames may reject replaceState; the hash is a nicety only.
+    }
   }, [index]);
 
   useEffect(() => {

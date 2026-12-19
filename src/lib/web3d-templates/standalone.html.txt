@@ -67,10 +67,39 @@
 <body>
 <div class="wrap"><div class="stage" id="stage"></div></div>
 <div class="laser" id="laser"></div>
+<div id="web3d-fallback" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#0F172A;color:#F1F5F9;z-index:100;padding:24px;text-align:center">
+  <div>
+    <p style="font-size:18px;font-weight:800;margin-bottom:8px">3D presentation could not start</p>
+    <p id="web3d-fallback-msg" style="font-size:13px;color:#CBD5E1;max-width:520px;line-height:1.6">The Three.js engine loads from a CDN — check your internet connection and reload. If slides appear but 3D panels stay empty, your browser may have blocked WebGL.</p>
+  </div>
+</div>
+<script>
+  window.__web3dReady = false;
+  window.__web3dFallback = function (msg) {
+    var f = document.getElementById('web3d-fallback');
+    if (!f) return;
+    f.style.display = 'flex';
+    if (msg) {
+      var m = document.getElementById('web3d-fallback-msg');
+      if (m) m.textContent = msg;
+    }
+  };
+  window.addEventListener('error', function (e) {
+    if (!window.__web3dReady) {
+      window.__web3dFallback('3D engine failed to load' + (e && e.message ? ' (' + e.message + ')' : '') + '. This single-file deck loads Three.js from a CDN — check your internet connection and reload.');
+    }
+  }, true);
+  setTimeout(function () {
+    if (!window.__web3dReady) {
+      window.__web3dFallback('Still loading after 9 seconds. This single-file deck loads Three.js from a CDN — check your internet connection and reload, or export the React project ZIP for a fully offline build.');
+    }
+  }, 9000);
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
+window.__web3dReady = true;
 const DATA = __DATA_JSON__;
 const BLUE = 0x1d4ed8, EMERALD = 0x059669;
 const stage = document.getElementById('stage');
@@ -349,7 +378,11 @@ function render() {
     } catch (e) { sceneEl.innerHTML = '<span class="scenehint">3D unavailable on this device</span>'; }
   }
   const hash = '#slide-' + (index + 1);
-  if (location.hash !== hash) history.replaceState(null, '', hash);
+  try {
+    if (location.hash !== hash) history.replaceState(null, '', hash);
+  } catch (_) {
+    try { location.hash = hash; } catch (__) { /* sandboxed frame: ignore */ }
+  }
 }
 function goTo(i) {
   const next = Math.max(0, Math.min(slides.length - 1, i));
@@ -376,7 +409,12 @@ stage.addEventListener('touchend', (e) => {
 window.addEventListener('mousemove', (e) => { laser.style.left = (e.clientX - 7) + 'px'; laser.style.top = (e.clientY - 7) + 'px'; });
 const m = /slide-(\d+)/.exec(location.hash);
 if (m) { const n = Number(m[1]) - 1; if (n >= 0 && n < slides.length) index = n; }
-render();
+try {
+  render();
+} catch (err) {
+  if (window.__web3dFallback) window.__web3dFallback('The presentation hit an error while rendering: ' + (err && err.message ? err.message : err));
+  else throw err;
+}
 </script>
 </body>
 </html>
