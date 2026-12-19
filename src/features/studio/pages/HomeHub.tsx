@@ -1,21 +1,23 @@
 import { useI18n } from '@/i18n/useI18n';
-import { Sparkles, PlusSquare, LayoutTemplate } from 'lucide-react';
+import { Sparkles, PlusSquare, LayoutTemplate, Orbit } from 'lucide-react';
 
 export function HomeHub({
   onCreateAI,
   onCreateManual,
   onUseTemplate,
+  onCreateWeb3d,
 }: {
   onCreateAI: () => void;
   onCreateManual: () => void;
   onUseTemplate: () => void;
+  onCreateWeb3d: () => void;
 }) {
   const { t } = useI18n();
 
   return (
     <main className="pt-6 sm:pt-9">
       <div className="mx-auto w-full max-w-6xl px-4 pb-8">
-        <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Card 1: Create with AI */}
           <button
             type="button"
@@ -61,6 +63,22 @@ export function HomeHub({
             <span className="text-[17px] font-semibold text-ink">{t.home.hub.useTemplate}</span>
             <span className="text-[12px] leading-relaxed text-muted">
               {t.home.hub.useTemplateDesc}
+            </span>
+          </button>
+
+          {/* Card 4: Create 3D Web Slide */}
+          <button
+            type="button"
+            onClick={onCreateWeb3d}
+            className="group flex flex-col items-start gap-3 rounded-2xl bg-gradient-to-br from-blue-800 to-emerald-700 p-6 text-left shadow-[0_14px_34px_-18px_rgba(30,64,175,0.8)] transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.985]"
+            aria-label={t.home.hub.create3d}
+          >
+            <span className="flex size-11 items-center justify-center rounded-xl bg-white/15 text-white">
+              <Orbit className="size-5" aria-hidden="true" />
+            </span>
+            <span className="text-[17px] font-semibold text-white">{t.home.hub.create3d}</span>
+            <span className="text-[12px] leading-relaxed text-white/75">
+              {t.home.hub.create3dDesc}
             </span>
           </button>
         </section>

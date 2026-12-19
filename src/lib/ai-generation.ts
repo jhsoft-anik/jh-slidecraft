@@ -1025,3 +1025,73 @@ ${source}`,
     codeSnippet: raw.codeSnippet,
   };
 }
+
+/** Input for the 3D Web Studio AI builder (see `web3d.ts`). */
+export interface Web3dAiInput {
+  source: string;
+  slideCount: number;
+  language: string;
+  presenters?: Array<{ name: string; id?: string; topic?: string }>;
+  courseName?: string;
+  courseCode?: string;
+  department?: string;
+  mainTitle?: string;
+}
+
+/**
+ * One AI pass that designs a 3D web deck: cover metadata plus content
+ * slides, each with a procedural scene kind and a part accent. The
+ * Academic Web Design skill (loaded via the polish phase) carries the
+ * AI Studio master-instruction rules — projector-crisp text, one hue per
+ * part, a visual element on every slide.
+ */
+export async function generate3dWebDeck(
+  credentials: AiCredentials,
+  input: Web3dAiInput,
+  onProgress?: (update: ProgressUpdate) => void,
+  signal?: AbortSignal,
+): Promise<unknown> {
+  throwIfCancelled(signal);
+  const count = Math.min(15, Math.max(4, Math.round(input.slideCount) || 8));
+  const source = input.source.trim().slice(0, MAX_SOURCE_CHARS);
+  if (!source && !input.mainTitle?.trim()) {
+    throw new AiGenerationError('no_source', 'Add a topic or some source content first.');
+  }
+  onProgress?.({ step: 'content', percent: 40, currentText: 'Designing 3D web slides…' });
+
+  const presentersLine = input.presenters?.length
+    ? `Presenters (in order): ${input.presenters
+        .map((p, i) => `${i + 1}. ${p.name}${p.id ? ` (${p.id})` : ''}${p.topic ? ` — ${p.topic}` : ''}`)
+        .join('; ')}`
+    : 'No presenters listed; treat it as a single-speaker deck.';
+
+  const payload = await jsonPass<Record<string, unknown>>(
+    credentials,
+    `${DESIGN_SKILL}
+${skillsFor('polish')}
+${languageInstruction(input.language)}
+Design an interactive 16:9 3D web presentation. Return strict JSON with this shape:
+{"courseName": string, "courseCode": string, "department": string, "mainTitle": string, "subtitle": string, "instructor": {"name": string, "designation": string, "qualification": string}, "slides": [{"section": string, "title": string, "bullets": string[], "notes": string, "scene": "layers|orbit|field|wave", "accent": "blue|emerald", "presenterIndex": number}]}.
+Rules:
+- Exactly ${count} content slides, in a sensible teaching/presentation order.
+- Each slide: one message, at most 5 short bullets (max 18 words each), plus 1-2 speaker-note sentences.
+- "scene" must fit the concept: "layers" for stacked systems or components, "orbit" for interconnected ideas or cycles, "field" for forces/flows/fields of influence, "wave" for signals, time series or processes. Never repeat the same scene twice in a row; never use "hero" in content slides.
+- "accent": royal blue for the first part of the deck, emerald for the second part. If presenters are listed, set presenterIndex so slides are split across them in order, and keep each presenter's slides on one accent.
+- Titles are bold statements, never ending with a period. Keep body text dark, crisp and projector-readable.
+${input.courseName ? `Course name: ${input.courseName}` : ''}
+${input.courseCode ? `Course code: ${input.courseCode}` : ''}
+${input.department ? `Department/context: ${input.department}` : ''}
+${input.mainTitle ? `Main title (keep or improve): ${input.mainTitle}` : ''}
+${presentersLine}
+
+Source material:
+${source}`,
+    [],
+    undefined,
+    '{"courseName":string,"courseCode":string,"department":string,"mainTitle":string,"subtitle":string,"instructor":{"name":string,"designation":string,"qualification":string},"slides":[{"section":string,"title":string,"bullets":[string],"notes":string,"scene":"layers|orbit|field|wave","accent":"blue|emerald","presenterIndex":number}]}',
+    signal,
+  );
+  onProgress?.({ step: 'polish', percent: 90, currentText: '3D web deck ready' });
+  return payload;
+}
+

@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "__TITLE__",
+  "short_name": "__SHORT__",
+  "description": "Interactive 16:9 3D web presentation generated with JH SlideCraft.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#1D4ED8",
+  "background_color": "#E9EEF4",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

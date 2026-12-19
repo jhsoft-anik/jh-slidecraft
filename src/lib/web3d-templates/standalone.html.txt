@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>__TITLE__ — 3D Web Presentation</title>
+<meta name="theme-color" content="#1D4ED8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; background: #E9EEF4; color: #020617; }
+  body.fullscreen { background: #020617; }
+  .wrap { width: 100vw; height: 100dvh; display: flex; align-items: center; justify-content: center; }
+  .stage { width: 1280px; height: 720px; flex: none; transform-origin: center center; background: #fff; display: flex; flex-direction: column; box-shadow: 0 24px 80px rgba(15,23,42,.18); overflow: hidden; position: relative; }
+  .slide { flex: 1; min-height: 0; padding: 28px 36px; display: flex; flex-direction: column; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .grad { height: 3px; border-radius: 999px; background: linear-gradient(90deg, #1D4ED8, #0EA5E9, #059669); margin-top: 12px; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .head .brand { font-size: 15px; font-weight: 800; color: #020617; }
+  .head .sub { font-size: 12.5px; font-weight: 500; color: #475569; }
+  .head .meta { font-size: 12px; font-weight: 600; color: #475569; text-align: right; }
+  .cols { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; flex: 1; min-height: 0; margin-top: 20px; }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+  h1.title { font-size: 44px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; margin-top: 6px; text-wrap: balance; }
+  .subtitle { font-size: 14.5px; font-weight: 500; line-height: 1.55; color: #334155; margin-top: 10px; max-width: 640px; }
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .chip { display: flex; align-items: center; gap: 8px; border: 1px solid #E2E8F0; background: #F8FAFC; border-radius: 10px; padding: 7px 10px; cursor: pointer; text-align: left; font: inherit; }
+  .chip:hover { border-color: #93C5FD; background: #EFF6FF; }
+  .chip .no { font-size: 12px; font-weight: 700; }
+  .chip .nm { font-size: 11.5px; font-weight: 600; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cards { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; margin-top: 14px; }
+  .card { border: 1px solid #E2E8F0; background: rgba(248,250,252,.75); border-radius: 14px; padding: 14px; }
+  .card h3 { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #64748B; margin-bottom: 8px; }
+  .prow { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 6px; border-radius: 8px; cursor: pointer; font: inherit; background: none; border: 0; width: 100%; text-align: left; }
+  .prow:hover { background: #fff; }
+  .avatar { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; font-weight: 800; flex: none; border: 2px solid #fff; box-shadow: 0 1px 2px rgba(15,23,42,.15); }
+  .cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #1D4ED8; color: #fff; font-size: 12.5px; font-weight: 700; border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; width: 100%; }
+  .cta:hover { background: #1E40AF; }
+  .scenebox { position: relative; height: 100%; min-height: 0; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; background: #EEF3F9; }
+  .scenebox canvas { display: block; }
+  .scenehint { position: absolute; left: 10px; top: 10px; font-size: 10.5px; font-weight: 700; color: #475569; background: rgba(255,255,255,.85); border: 1px solid #E2E8F0; padding: 4px 8px; border-radius: 999px; pointer-events: none; }
+  .scenetag { position: absolute; right: 10px; top: 10px; font-size: 10.5px; font-weight: 700; color: #fff; padding: 4px 8px; border-radius: 999px; pointer-events: none; }
+  ul.points { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  ul.points li { font-size: 16.5px; font-weight: 500; line-height: 1.5; color: #0F172A; padding-left: 22px; position: relative; }
+  ul.points li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 9px; height: 9px; border-radius: 3px; }
+  .notes { margin-top: 16px; border-top: 1px solid #E2E8F0; padding-top: 10px; font-size: 12.5px; line-height: 1.55; color: #64748B; }
+  .footer { height: 40px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-top: 1px solid #E2E8F0; background: #F8FAFC; }
+  .segments { flex: 1; display: flex; gap: 4px; align-items: center; }
+  .seg { height: 8px; border-radius: 999px; background: #CBD5E1; border: 0; cursor: pointer; padding: 0; }
+  .seg.on { background: #1D4ED8; }
+  .fbtn { min-height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid #E2E8F0; background: #fff; font-size: 12px; font-weight: 700; color: #0F172A; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .fbtn:hover { border-color: #94A3B8; }
+  .qa { background: #1D4ED8; color: #fff; border-radius: 16px; padding: 20px 24px; font-size: 20px; font-weight: 800; text-align: center; margin-top: 16px; }
+  .gridp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  .pcard { border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px; background: #F8FAFC; }
+  .laser { position: fixed; width: 14px; height: 14px; border-radius: 50%; background: #DC2626; box-shadow: 0 0 0 3px rgba(220,38,38,.35); pointer-events: none; z-index: 50; display: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="wrap"><div class="stage" id="stage"></div></div>
+<div class="laser" id="laser"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const DATA = __DATA_JSON__;
+const BLUE = 0x1d4ed8, EMERALD = 0x059669;
+const stage = document.getElementById('stage');
+const laser = document.getElementById('laser');
+let scale = 1;
+function fit() {
+  const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  if (Math.abs(s - scale) < 0.001) return;
+  scale = s;
+  stage.style.transform = 'scale(' + s + ')';
+}
+window.addEventListener('resize', fit); fit();
+
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const initials = (name) => String(name || '?').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+const pad2 = (n) => String(n).padStart(2, '0');
+const accentOf = (kind) => kind === 'emerald' ? EMERALD : BLUE;
+const accentCss = (kind) => kind === 'emerald' ? '#059669' : '#1D4ED8';
+
+/* ---------- procedural 3D scenes (zero external assets) ---------- */
+function ground(scene) {
+  const g = new THREE.Mesh(new THREE.CircleGeometry(6, 40), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 1 }));
+  g.rotation.x = -Math.PI / 2; g.position.y = -1.55; g.receiveShadow = true; scene.add(g);
+}
+function buildScene(kind, accent) {
+  const group = new THREE.Group();
+  const mat = (c, r = 0.45, m = 0.15) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+  if (kind === 'hero') {
+    const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.85, 0.26, 140, 20), mat(accent, 0.35, 0.35));
+    knot.castShadow = true; group.add(knot);
+    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 1), mat(0xffffff, 0.25, 0.1));
+    group.add(core);
+    const pts = [];
+    for (let i = 0; i < 260; i++) {
+      const r = 1.5 + Math.random() * 1.6, t = Math.random() * Math.PI * 2, p = Math.acos(2 * Math.random() - 1);
+      pts.push(r * Math.sin(p) * Math.cos(t), r * Math.cos(p) * 0.75, r * Math.sin(p) * Math.sin(t));
+    }
+    const pg = new THREE.BufferGeometry();
+    pg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    group.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: accent, size: 0.045 })));
+  } else if (kind === 'layers') {
+    const colors = [accent, 0xffffff, accent === BLUE ? EMERALD : BLUE, 0xffffff, accent];
+    const charges = [];
+    colors.forEach((c, i) => {
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 1.7), i % 2 ? mat(c, 0.6, 0.05) : mat(c, 0.35, 0.3));
+      plate.position.y = -0.9 + i * 0.45; plate.castShadow = true; group.add(plate);
+    });
+    for (let i = 0; i < 14; i++) {
+      const s = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 12), mat(i % 2 ? BLUE : EMERALD, 0.3, 0.2));
+      s.position.set((Math.random() - 0.5) * 2.2, (Math.random() - 0.5) * 1.6, (Math.random() - 0.5) * 1.3);
+      charges.push(s); group.add(s);
+    }
+    group.userData.tick = (t) => { charges.forEach((s, i) => { s.position.y += Math.sin(t * 1.6 + i) * 0.0022; }); };
+  } else if (kind === 'orbit') {
+    const nucleus = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 2), mat(accent, 0.3, 0.3));
+    nucleus.castShadow = true; group.add(nucleus);
+    const rings = [];
+    [0.9, 1.25, 1.6].forEach((r, i) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.018, 8, 90), mat(accent, 0.4, 0.2));
+      ring.rotation.set(Math.PI / 2.4 + i * 0.5, i * 0.9, 0.3 * i); group.add(ring);
+      const e = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), mat(i % 2 ? 0xffffff : accent, 0.3, 0.2));
+      e.castShadow = true; group.add(e); rings.push({ ring, e, r, speed: 1.1 - i * 0.22 });
+    });
+    const v = new THREE.Vector3();
+    group.userData.tick = (t) => {
+      rings.forEach(({ ring, e, r, speed }, i) => {
+        const a = t * speed + i * 2.1;
+        v.set(Math.cos(a) * r, 0, Math.sin(a) * r).applyEuler(ring.rotation);
+        e.position.copy(v);
+      });
+    };
+  } else if (kind === 'field') {
+    const arrows = [];
+    for (let x = -2; x <= 2; x++) for (let z = -1; z <= 1; z++) {
+      const a = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(x * 0.72, -0.9, z * 0.8), 0.85, x === 0 && z === 0 ? accent : 0x94a3b8, 0.22, 0.12);
+      arrows.push(a); group.add(a);
+    }
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.3, 20, 20), mat(accent, 0.3, 0.3));
+    ball.position.y = -1.25; ball.castShadow = true; group.add(ball);
+    group.userData.tick = (t) => { arrows.forEach((a, i) => { const s = 0.8 + Math.sin(t * 2 + i * 0.6) * 0.18; a.setLength(s, 0.22, 0.12); }); };
+  } else { /* wave */
+    const geo = new THREE.PlaneGeometry(3.4, 1.6, 60, 20);
+    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: accent, roughness: 0.55, metalness: 0.1, side: THREE.DoubleSide, transparent: true, opacity: 0.92 }));
+    mesh.castShadow = true; group.add(mesh);
+    const pos = geo.attributes.position;
+    const base = pos.array.slice();
+    group.userData.tick = (t) => {
+      for (let i = 0; i < pos.count; i++) {
+        const x = base[i * 3], y = base[i * 3 + 1];
+        pos.array[i * 3 + 2] = Math.sin(x * 2.2 + t * 2.4) * 0.22 + Math.cos(y * 2 + t * 1.6) * 0.12;
+      }
+      pos.needsUpdate = true; geo.computeVertexNormals();
+    };
+  }
+  return group;
+}
+
+let active3d = null;
+function mountScene(container, kind, accentKind) {
+  const accent = accentOf(accentKind);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  container.innerHTML = '';
+  container.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0xeef3f9, 9, 20);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(3.4, 2.1, 4.6);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 0.9));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6);
+  key.position.set(4, 6, 3); key.castShadow = true; scene.add(key);
+  const rim = new THREE.DirectionalLight(accent, 0.7);
+  rim.position.set(-5, 2, -4); scene.add(rim);
+  ground(scene);
+  const group = buildScene(kind, accent);
+  scene.add(group);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.enablePan = false; controls.minDistance = 3; controls.maxDistance = 11;
+  controls.autoRotate = kind === 'hero'; controls.autoRotateSpeed = 1.15;
+  controls.addEventListener('start', () => { controls.autoRotate = false; });
+  function resize() {
+    const w = container.clientWidth || 600, h = container.clientHeight || 400;
+    renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  resize();
+  const ro = new ResizeObserver(resize); ro.observe(container);
+  const clock = new THREE.Clock();
+  let raf = 0;
+  (function loop() {
+    raf = requestAnimationFrame(loop);
+    if (document.hidden) return;
+    const t = clock.getElapsedTime();
+    if (group.userData.tick) group.userData.tick(t);
+    if (kind !== 'hero') group.rotation.y += 0.0016;
+    controls.update();
+    renderer.render(scene, camera);
+  })();
+  return () => {
+    cancelAnimationFrame(raf); ro.disconnect(); controls.dispose();
+    scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose()); });
+    renderer.dispose(); renderer.domElement.remove();
+  };
+}
+
+/* ---------- slides ---------- */
+const slides = [];
+const presenters = DATA.presenters || [];
+slides.push({ type: 'cover' });
+if (presenters.length) slides.push({ type: 'index' });
+(DATA.slides || []).forEach((s) => slides.push({ type: 'content', data: s }));
+slides.push({ type: 'closing' });
+
+let index = 0;
+let disposeScene = null;
+let laserOn = false;
+
+function avatar(p, size) {
+  const bg = p.accent === 'emerald' ? '#059669' : '#1D4ED8';
+  const st = size ? 'width:' + size + 'px;height:' + size + 'px;' : '';
+  return '<span class="avatar" style="background:' + bg + ';' + st + '">' + esc(initials(p.name)) + '</span>';
+}
+function header(total) {
+  return '<div class="head"><div><div class="brand">' + esc(DATA.courseName || 'Presentation') +
+    (DATA.courseCode ? ' · <span class="mono">' + esc(DATA.courseCode) + '</span>' : '') +
+    '</div><div class="sub">' + esc(DATA.department || '') + '</div></div>' +
+    '<div class="meta mono">' + (presenters.length ? presenters.length + ' Presenters · ' : '') + total + ' Slides</div></div>' +
+    '<div class="grad"></div>';
+}
+function footerHtml() {
+  const segs = slides.map((_, i) => '<button class="seg' + (i === index ? ' on' : '') + '" data-go="' + i + '" style="flex:' + (i === index ? 2.2 : 1) + '" aria-label="Slide ' + (i + 1) + '"></button>').join('');
+  return '<div class="footer"><button class="fbtn" id="prevBtn">‹ Prev</button><div class="segments">' + segs + '</div>' +
+    '<span class="mono" style="font-size:11px;font-weight:700;color:#475569">' + pad2(index + 1) + ' / ' + pad2(slides.length) + '</span>' +
+    '<button class="fbtn" id="laserBtn" aria-pressed="' + laserOn + '">' + (laserOn ? 'Laser on' : 'Laser') + '</button>' +
+    '<button class="fbtn" id="fsBtn">Fullscreen</button><button class="fbtn" id="nextBtn">Next ›</button></div>';
+}
+function wireFooter() {
+  stage.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.go))));
+  const prev = stage.querySelector('#prevBtn'), next = stage.querySelector('#nextBtn');
+  if (prev) prev.addEventListener('click', () => goTo(index - 1));
+  if (next) next.addEventListener('click', () => goTo(index + 1));
+  const lb = stage.querySelector('#laserBtn');
+  if (lb) lb.addEventListener('click', () => { laserOn = !laserOn; laser.style.display = laserOn ? 'block' : 'none'; render(); });
+  const fb = stage.querySelector('#fsBtn');
+  if (fb) fb.addEventListener('click', toggleFs);
+}
+function toggleFs() {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else document.documentElement.requestFullscreen().catch(() => {});
+}
+document.addEventListener('fullscreenchange', () => document.body.classList.toggle('fullscreen', !!document.fullscreenElement));
+
+function firstSlideForPresenter(pi) {
+  const found = slides.findIndex((s) => s.type === 'content' && s.data.presenterIndex === pi);
+  return found >= 0 ? found : 1;
+}
+function render() {
+  if (disposeScene) { disposeScene(); disposeScene = null; }
+  const s = slides[index];
+  let body = '';
+  if (s.type === 'cover') {
+    const chips = presenters.map((p, i) =>
+      '<button class="chip" data-jump="' + firstSlideForPresenter(i) + '"><span class="no mono" style="color:' + (p.accent === 'emerald' ? '#059669' : '#1D4ED8') + '">' + pad2(i + 1) + '</span><span class="nm">' + esc(p.topic || p.name) + '</span></button>').join('');
+    const people = presenters.map((p, i) =>
+      '<button class="prow" data-jump="' + firstSlideForPresenter(i) + '"><span style="display:inline-flex;align-items:center;gap:8px;min-width:0">' + avatar(p, 28) + '<span style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + '</span></span>' +
+      (p.id ? '<span class="mono" style="font-size:10.5px;font-weight:600;color:#475569">' + esc(p.id) + '</span>' : '') + '</button>').join('');
+    const instructor = DATA.instructor;
+    body = '<div class="slide">' + header(slides.length) +
+      '<div class="cols"><div style="grid-column: span 8; display:flex; flex-direction:column; justify-content:space-between; min-height:0">' +
+      '<div><div class="kicker" style="color:#1D4ED8">' + esc(DATA.department || 'Interactive 3D Presentation') + '</div>' +
+      '<h1 class="title">' + esc(DATA.mainTitle || 'Presentation') + '</h1>' +
+      '<p class="subtitle">' + esc(DATA.subtitle || '') + '</p>' +
+      (chips ? '<div class="chips">' + chips + '</div>' : '') + '</div>' +
+      '<div class="cards">' +
+      '<div class="card" style="grid-column: span 8"><h3>Submitted by</h3>' + (people || '<p style="font-size:12px;color:#64748B">Group presentation</p>') + '</div>' +
+      '<div class="card" style="grid-column: span 4"><h3>Submitted to</h3>' +
+      (instructor ? '<div style="font-size:12.5px;font-weight:800">' + esc(instructor.name) + '</div><div style="font-size:11.5px;color:#475569">' + esc(instructor.designation || '') + '</div><div style="font-size:11px;color:#64748B;margin-top:2px">' + esc(instructor.qualification || '') + '</div>' : '<div style="font-size:12.5px;font-weight:700">' + esc(DATA.courseName || '') + '</div>') +
+      '<button class="cta" id="toIndex" style="margin-top:10px">View Topic Index →</button></div>' +
+      '</div></div>' +
+      '<div style="grid-column: span 4; min-height:0"><div class="scenebox" id="scene"><span class="scenehint">Drag to rotate · Scroll to zoom</span></div></div>' +
+      '</div></div>';
+  } else if (s.type === 'index') {
+    const rows = presenters.map((p, i) =>
+      '<button class="prow" data-jump="' + firstSlideForPresenter(i) + '" style="padding:7px 8px"><span style="display:inline-flex;align-items:center;gap:10px;min-width:0">' + avatar(p, 34) +
+      '<span style="min-width:0"><span style="display:block;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.topic || 'Topic ' + pad2(i + 1)) + '</span>' +
+      '<span style="display:block;font-size:11px;color:#475569">' + esc(p.name) + (p.id ? ' · <span class="mono">' + esc(p.id) + '</span>' : '') + '</span></span></span>' +
+      '<span class="mono" style="font-size:12px;font-weight:700;color:' + (p.accent === 'emerald' ? '#059669' : '#1D4ED8') + '">' + pad2(i + 1) + '</span></button>').join('');
+    body = '<div class="slide"><div class="kicker" style="color:#1D4ED8">Topic index</div><h1 class="title" style="font-size:34px">Who presents what</h1>' +
+      '<div class="cols"><div class="card" style="grid-column: span 7; align-self:start">' + rows + '</div>' +
+      '<div class="card" style="grid-column: span 5; align-self:start"><h3>Course</h3>' +
+      '<div style="font-size:15px;font-weight:800">' + esc(DATA.courseName || '') + '</div>' +
+      '<div style="font-size:12.5px;color:#475569;margin-top:4px">' + esc(DATA.department || '') + '</div>' +
+      (DATA.instructor ? '<div style="margin-top:14px"><h3>Instructor</h3><div style="font-size:13px;font-weight:800">' + esc(DATA.instructor.name) + '</div><div style="font-size:12px;color:#475569">' + esc(DATA.instructor.designation || '') + '</div></div>' : '') +
+      '</div></div></div>';
+  } else if (s.type === 'content') {
+    const d = s.data;
+    const p = typeof d.presenterIndex === 'number' ? presenters[d.presenterIndex] : null;
+    const acc = d.accent || (p ? p.accent : 'blue');
+    const bullets = (d.bullets || []).map((b) => '<li>' + esc(b) + '</li>').join('');
+    body = '<div class="slide">' +
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px"><div class="kicker" style="color:' + accentCss(acc) + '">' + esc(d.section || 'Topic') + '</div>' +
+      (p ? '<div style="font-size:11.5px;font-weight:700;color:#475569">' + esc(p.name) + (p.id ? ' · <span class="mono">' + esc(p.id) + '</span>' : '') + '</div>' : '') + '</div>' +
+      '<h1 class="title" style="font-size:36px">' + esc(d.title || 'Topic') + '</h1>' +
+      '<div class="cols" style="margin-top:8px"><div style="grid-column: span 5; min-height:0; overflow-y:auto">' +
+      '<ul class="points">' + bullets + '</ul>' +
+      (d.notes ? '<div class="notes">' + esc(d.notes) + '</div>' : '') +
+      '</div><div style="grid-column: span 7; min-height:0"><div class="scenebox" id="scene">' +
+      '<span class="scenehint">Drag to rotate · Scroll to zoom · Click parts</span>' +
+      '<span class="scenetag" style="background:' + accentCss(acc) + '">' + esc(d.scene || 'orbit') + ' 3D</span></div></div></div></div>';
+    body = '<style>ul.points li::before{background:' + accentCss(acc) + '}</style>' + body;
+  } else {
+    const cards = presenters.map((p, i) =>
+      '<div class="pcard"><div style="display:flex;align-items:center;gap:10px">' + avatar(p, 40) +
+      '<div><div style="font-size:13.5px;font-weight:800">' + esc(p.name) + '</div>' +
+      (p.id ? '<div class="mono" style="font-size:11px;color:#475569">' + esc(p.id) + '</div>' : '') + '</div></div>' +
+      '<div style="font-size:12px;color:#334155;margin-top:8px;font-weight:600">' + esc(p.topic || '') + '</div></div>').join('');
+    body = '<div class="slide"><div class="kicker" style="color:#1D4ED8">Thank you</div><h1 class="title" style="font-size:36px">Questions &amp; discussion</h1>' +
+      '<div class="gridp">' + cards + '</div>' +
+      '<div class="qa">Thank you for your attention — if you have any questions, please feel free to ask.</div>' +
+      '<div style="margin-top:14px"><button class="fbtn" id="toCover">← Back to cover</button></div></div>';
+  }
+  stage.innerHTML = body + footerHtml();
+  wireFooter();
+  stage.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.jump))));
+  const toIndex = stage.querySelector('#toIndex');
+  if (toIndex) toIndex.addEventListener('click', () => goTo(presenters.length ? 1 : 0));
+  const toCover = stage.querySelector('#toCover');
+  if (toCover) toCover.addEventListener('click', () => goTo(0));
+  const sceneEl = stage.querySelector('#scene');
+  if (sceneEl) {
+    try {
+      if (s.type === 'cover') disposeScene = mountScene(sceneEl, 'hero', 'blue');
+      else disposeScene = mountScene(sceneEl, s.data.scene || 'orbit', s.data.accent || 'blue');
+    } catch (e) { sceneEl.innerHTML = '<span class="scenehint">3D unavailable on this device</span>'; }
+  }
+  const hash = '#slide-' + (index + 1);
+  if (location.hash !== hash) history.replaceState(null, '', hash);
+}
+function goTo(i) {
+  const next = Math.max(0, Math.min(slides.length - 1, i));
+  if (next === index && stage.innerHTML) { render(); return; }
+  index = next; render();
+}
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); goTo(index + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(index - 1); }
+  else if (e.key === 'Escape') { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+  else if (e.key === 'f' || e.key === 'F') toggleFs();
+  else if (e.key === 'l' || e.key === 'L') { laserOn = !laserOn; laser.style.display = laserOn ? 'block' : 'none'; render(); }
+  else if (e.key === 'Home') goTo(0);
+  else if (e.key === 'End') goTo(slides.length - 1);
+});
+let touchX = null;
+stage.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+stage.addEventListener('touchend', (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) < 48) return;
+  goTo(index + (dx < 0 ? 1 : -1));
+}, { passive: true });
+window.addEventListener('mousemove', (e) => { laser.style.left = (e.clientX - 7) + 'px'; laser.style.top = (e.clientY - 7) + 'px'; });
+const m = /slide-(\d+)/.exec(location.hash);
+if (m) { const n = Number(m[1]) - 1; if (n >= 0 && n < slides.length) index = n; }
+render();
+</script>
+</body>
+</html>

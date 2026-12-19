@@ -1,7 +1,7 @@
 {
   "name": "jh-slidecraft",
   "private": true,
-  "version": "1.5.0",
+  "version": "1.6.0",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "description": "Offline-first AI presentation studio for Android. Editable PowerPoint decks by JH Soft Corporation.",

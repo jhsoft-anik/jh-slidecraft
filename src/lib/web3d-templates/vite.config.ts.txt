@@ -1,0 +1,64 @@
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { defineConfig } from 'vite';
+
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
+
+function walkDir(dir: string, baseDir: string, files: string[] = []): string[] {
+  if (!fs.existsSync(dir)) return files;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkDir(fullPath, baseDir, files);
+    } else {
+      const rel = '/' + path.relative(baseDir, fullPath).replace(/\\/g, '/');
+      if (rel === '/sw.js' || rel === '/precache-manifest.json') continue;
+      if (/\.(html|js|css|svg|png|jpg|jpeg|webp|woff2?|mp4|webm|webmanifest)$/i.test(rel)) {
+        files.push(rel);
+      }
+    }
+  }
+  return files;
+}
+
+export default defineConfig(() => {
+  return {
+    plugins: [
+      react(),
+      tailwindcss(),
+      {
+        name: 'precache-manifest',
+        apply: 'build',
+        closeBundle(error?: Error) {
+          if (error) return;
+          const distDir = path.resolve(rootDir, 'dist');
+          if (!fs.existsSync(distDir)) return;
+          const manifestFiles = walkDir(distDir, distDir);
+          if (!manifestFiles.includes('/')) manifestFiles.unshift('/');
+          fs.writeFileSync(
+            path.join(distDir, 'precache-manifest.json'),
+            JSON.stringify(manifestFiles, null, 2),
+            'utf-8',
+          );
+        },
+      },
+    ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id: string) {
+            if (id.includes('node_modules/three')) return 'three';
+            if (id.includes('node_modules/motion')) return 'motion';
+          },
+        },
+      },
+    },
+    resolve: {
+      dedupe: ['react', 'react-dom'],
+      alias: { '@': path.resolve(rootDir, '.') },
+    },
+  };
+});

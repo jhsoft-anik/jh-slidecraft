@@ -8,6 +8,7 @@ import { SettingsPage } from '@/features/settings/SettingsPage';
 import { DeveloperModal } from '@/features/developer/DeveloperModal';
 import { TemplateGalleryPage } from '@/features/studio/pages/TemplateGalleryPage';
 import { TemplatePreviewPage } from '@/features/studio/pages/TemplatePreviewPage';
+import { Web3dStudioPage } from '@/features/studio/pages/Web3dStudioPage';
 import { useSettings } from '@/features/settings/useSettings';
 import { useByok } from '@/features/byok/useByok';
 import { useBackHandler } from '@/lib/back-navigation';
@@ -15,7 +16,7 @@ import { useBackHandler } from '@/lib/back-navigation';
 const SKIP_SPLASH =
   typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('skipSplash');
 
-type AppView = 'hub' | 'studio' | 'settings' | 'developer' | 'template-gallery' | 'template-preview';
+type AppView = 'hub' | 'studio' | 'settings' | 'developer' | 'template-gallery' | 'template-preview' | 'web3d';
 
 export default function App() {
   const { ready: settingsReady } = useSettings();
@@ -47,7 +48,7 @@ export default function App() {
 
   useBackHandler(100, () => {
     if (phase < 2) return true;
-    if (view === 'settings' || view === 'developer') {
+    if (view === 'settings' || view === 'developer' || view === 'web3d') {
       setView('hub');
       return true;
     }
@@ -81,6 +82,7 @@ export default function App() {
   const fullScreen =
     view === 'settings' ||
     view === 'developer' ||
+    view === 'web3d' ||
     view === 'template-gallery' ||
     view === 'template-preview';
 
@@ -99,6 +101,10 @@ export default function App() {
 
       {view === 'developer' ? (
         <DeveloperModal open onClose={() => setView('hub')} onBackToSettings={() => setView('settings')} />
+      ) : null}
+
+      {view === 'web3d' ? (
+        <Web3dStudioPage onClose={() => setView('hub')} onOpenSettings={() => setView('settings')} />
       ) : null}
 
       {view === 'template-gallery' ? (
@@ -136,6 +142,7 @@ export default function App() {
               onCreateAI={() => { setSelectedTemplateId(null); setStudioMode('ai'); setView('studio'); }}
               onCreateManual={() => { setSelectedTemplateId(null); setStudioMode('manual'); setView('studio'); }}
               onUseTemplate={() => setView('template-gallery')}
+              onCreateWeb3d={() => setView('web3d')}
             />
           ) : null}
           {view === 'studio' ? (

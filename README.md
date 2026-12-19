@@ -117,6 +117,27 @@ Run it again after `npm run cap:add` so the Android densities are written into t
 
 ---
 
+## What's new in 1.6.0
+
+**3D Web Studio — React + Three.js decks from inside the app.** A new home
+card opens a dedicated studio: fill in the course, title, presenters and
+content (or let your BYOK AI design it), then preview the deck live in the
+app and export it two ways — a single-file HTML for instant sharing, or a
+full React + Vite project ZIP (procedural Three.js scenes, PWA shell,
+`vercel.json`) ready to push to GitHub and deploy on Vercel. Scenes are
+chosen per slide (`layers`, `orbit`, `field`, `wave`) with the blue/emerald
+part accents from the academic web design skill; a built-in console logs
+every build and export step. No AI key? The manual builder chunks your
+pasted content into slides with the same exporters.
+
+## What's new in 1.5.0
+
+13 curated professional templates (Academic Pro, Boardroom Navy, Blueprint
+Grid, Signal Lab, …) with Plus Jakarta Sans and IBM Plex Mono bundled, an
+academic web design skill distilled from the AI Studio master instruction,
+and projector-readability rules in the AI generation prompts. Auto theme
+selection now draws from the curated set first.
+
 ## What's new in 1.4.0
 
 A PowerPoint-grade editor pass, informed by a static REA study of the
